@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SleekCompress - Multi-Video Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      .job-list {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: left;
+      }
+      .job-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.25rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+      }
+      .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .job-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 70%;
+      }
+      .job-status-badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+      }
+      .job-status-badge.processing { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+      .job-status-badge.completed { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+      .job-status-badge.queued { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+      
+      .job-progress-container {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .job-progress-fill {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+      .job-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: #94a3b8;
+      }
+      .download-link {
+        color: #4ade80;
+        text-decoration: none;
+        font-weight: 600;
+        display: none;
+      }
+      .download-link.visible { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="glass-card">
+        <h1>SleekCompress</h1>
+        <p class="subtitle">Batch process up to 10 videos with high efficiency.</p>
+
+        <div id="drop-zone" class="drop-zone">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+          </svg>
+          <h3>Drop multiple MP4s here</h3>
+          <p>Support for up to 10 videos (Max 500MB per file)</p>
+          <input type="file" id="file-input" accept="video/mp4" multiple class="hidden">
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label>
+              Compression Level
+              <span id="quality-val" style="color: var(--accent)">Optimized</span>
+            </label>
+            <input type="range" id="quality-slider" min="18" max="32" value="26" step="1">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">
+              <span>Better Quality</span>
+              <span>Smaller Size</span>
+            </div>
+          </div>
+
+          <button id="compress-btn" class="btn" disabled>
+            <span id="btn-text">Start Batch Compression</span>
+          </button>
+        </div>
+
+        <div id="job-list" class="job-list">
+          <!-- Jobs will be added here -->
+        </div>
+
+        <div id="download-all-container" style="margin-top: 2rem; display: none;">
+          <div id="expiry-timer" style="margin-bottom: 1rem; color: #f87171; font-weight: 600; font-size: 0.9rem;">
+            Files will be deleted in <span id="timer-val">120</span>s
+          </div>
+          <button id="download-all-btn" class="btn" style="width: 100%; background: #22c55e; box-shadow: 0 4px 14px 0 rgba(34, 197, 94, 0.3);">
+            Download All as ZIP
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
